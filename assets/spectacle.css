@@ -3,7 +3,9 @@
 h1 span{display:block;color:var(--encre);font:500 15px/1.6 DM,sans-serif;letter-spacing:normal}
 strong{font-size:clamp(46px,4.7vw,80px);gap:.24em}
 strong:before,strong:after{width:1.28em}
-section p:last-child{margin:14px auto 0}
+time{display:block;color:var(--rouge);font-size:clamp(17px,1.42vw,24px);margin-bottom:10px}
+time span{white-space:nowrap}
+.clin{font-size:clamp(15px,1.14vw,18px);max-width:39ch;text-wrap:balance}
 h2{font-size:clamp(30px,2.7vw,46px)}
 .ville{margin-bottom:0}
 nav a:first-child{padding-inline:32px}
@@ -11,5 +13,13 @@ nav a:first-child{padding-inline:32px}
   .paysage img{object-position:50% 27%}
   strong{font-size:clamp(32px,9.7vw,56px)}
   h1{font-size:clamp(29px,8.4vw,47px)}
-  section p:last-child{margin-top:10px}
+  time{font-size:clamp(15px,4.55vw,21px)}
+}
+@media(max-width:900px) and (max-height:700px){
+  .rideau{--espace:12px}
+  main{grid-template-rows:clamp(148px,27svh,188px) 1fr}
+  .invitation{display:none}
+  article{padding-top:36px}
+  time{margin-bottom:5px}
+  .sceau{width:53px}
 }

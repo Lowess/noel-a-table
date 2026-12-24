@@ -1,11 +1,13 @@
 ---
 layout: spectacle
 scene: rideau
-title: Nickel Nickel
+title: Nickel
 artiste: Mélodie Fontaine
-lieu: Le Point Virgule
-adresse: 7 rue Sainte-Croix de la Bretonnerie, Paris 4ᵉ
-duree: 1 h
-dates: https://www.lepointvirgule.com/event-pro/melodie-fontaine-dans-nickel-nickel/
+lieu: Théâtre Le Préô
+ville: Saint-Riquier
+seance: "2027-06-05T20:30:00+02:00"
+jour: Samedi 5 juin 2027
+heure: 20 h 30
+itineraire: https://maps.google.com/maps?q=Th%C3%A9%C3%A2tre+le+Preo+de+Saint-Riquier
 ---
-Son voyant avait prévu pas mal de choses. Qu’elle raconte tout sur scène, peut-être pas.
+Ce soir-là, on coupe les téléphones. Pour les fous rires, on laisse le son à fond.
