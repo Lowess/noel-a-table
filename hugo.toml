@@ -1,0 +1,7 @@
+baseURL = 'https://lowess.github.io/noel-a-table/'
+languageCode = 'fr-FR'
+defaultContentLanguage = 'fr'
+title = 'Joyeux Noël'
+disableKinds = ['taxonomy', 'term', 'section', 'rss', 'sitemap', 'robotsTXT', '404']
+[params]
+  montant = 150

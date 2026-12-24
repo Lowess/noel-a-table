@@ -1,0 +1,35 @@
+{{ define "main" }}
+<main>
+  <div class="paysage">
+    <img src="{{ printf "%s.webp" .Params.scene | relURL }}" alt="{{ .Params.alt }}" fetchpriority="high">
+    <div class="neige" aria-hidden="true"></div>
+  </div>
+  <article>
+    <img class="sceau" src="{{ "sceau.svg" | relURL }}" alt="">
+    <header>
+      <p class="voeux">Joyeux Noël</p>
+      <h1 id="duo">À vous deux</h1>
+      {{ $js := resources.Get "carte.js" | minify | fingerprint }}
+      <script src="{{ $js.RelPermalink }}"></script>
+    </header>
+    <div class="cadeau">
+      <p>On vous offre</p>
+      <strong><span>{{ site.Params.montant }}&nbsp;€</span></strong>
+      <p>pour un repas en tête-à-tête</p>
+    </div>
+    <section>
+      <h2>{{ .Title }}</h2>
+      <p class="ville">{{ .Params.ville }}</p>
+      {{ .Content }}
+    </section>
+    <nav aria-label="Découvrir le restaurant">
+      <a href="{{ .Params.carte }}">Voir les menus <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M3 3h10v10" stroke="currentColor" fill="none" stroke-width="1.5"/></svg></a>
+      <a href="{{ .Params.site }}">Site du restaurant</a>
+    </nav>
+    <address>
+      <a href="https://www.google.com/maps/search/?api=1&amp;query={{ .Title }}, {{ .Params.adresse }} {{ .Params.ville }}">{{ .Params.adresse }} {{ .Params.ville }}</a>
+      <a href="tel:{{ replace .Params.telephone " " "" }}">{{ .Params.telephone }}</a>
+    </address>
+  </article>
+</main>
+{{ end }}

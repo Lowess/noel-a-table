@@ -1,0 +1,69 @@
+@font-face{font-family:Cormorant;src:url(fonts/serif.woff2);font-weight:600;font-display:swap}
+@font-face{font-family:Vibes;src:url(fonts/script.woff2);font-display:swap}
+@font-face{font-family:DM;src:url(fonts/sans.woff2);font-weight:500;font-display:swap}
+*{box-sizing:border-box;margin:0}
+body{
+  --papier:#fff9eb;--encre:#123f35;--or:#ae7837;--rouge:#a12527;
+  --espace:clamp(16px,2.7vh,30px);
+  font:500 16px/1.5 DM,sans-serif;
+  color:var(--encre);background:var(--papier);text-align:center;
+}
+.canal{--papier:#fff8f1;--rouge:#95324d;--encre:#252e54;--or:#aa7135}
+main{display:grid;min-height:100vh;min-height:100svh;grid-template-columns:52% 48%}
+.accueil main{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:32px}
+.paysage{position:relative;background:var(--encre);overflow:hidden}
+.paysage img,.neige{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.neige{
+  background-image:radial-gradient(circle,#fff 1px,transparent 2px),radial-gradient(circle,#fff9 1.4px,transparent 2.4px),radial-gradient(circle,#fffd .8px,transparent 1.5px);
+  background-size:139px 183px,221px 267px,117px 87px;
+  opacity:.8;animation:neiger 14s linear infinite;
+}
+@keyframes neiger{to{background-position:139px 366px,-221px 534px,0 261px}}
+article{
+  position:relative;display:flex;align-items:center;justify-content:center;flex-direction:column;
+  gap:var(--espace);padding:48px 6%;min-width:0;
+  background:radial-gradient(ellipse,#fff8,transparent 75%),var(--papier);
+}
+article:before,article:after{content:"";position:absolute;inset:16px;border:1px solid var(--or);opacity:.7;pointer-events:none}
+article:after{inset:20px;opacity:.34}
+.sceau{position:absolute;top:50%;left:0;width:80px;transform:translate(-50%,-50%) rotate(-12deg);filter:drop-shadow(1px 3px 3px #331e1266);z-index:1}
+.voeux{font:400 clamp(58px,5.6vw,92px)/1.12 Vibes,cursive;color:var(--rouge)}
+h1,h2,strong{font:600 clamp(38px,3.8vw,68px)/1.03 Cormorant,Georgia,serif;letter-spacing:-.035em}
+header h1{margin-top:7px}
+header{max-width:100%;overflow-wrap:anywhere}
+h1 span{color:var(--or);font-size:.85em}
+.cadeau{font-size:clamp(15px,1.15vw,19px)}
+strong{display:flex;justify-content:center;align-items:center;gap:16px;font-size:clamp(46px,4vw,70px);color:var(--rouge);line-height:1.18;font-variant-numeric:lining-nums}
+strong:before,strong:after{content:"";width:76px;height:20px;background:center/contain no-repeat url(ornement.svg)}
+strong:after{transform:scaleX(-1)}
+h2{font-size:clamp(42px,4vw,72px)}
+.ville{margin:6px auto 12px;color:var(--rouge);text-transform:uppercase;font-size:12px;letter-spacing:.2em}
+section p:last-child{font-size:clamp(15px,1.14vw,18px);max-width:42ch;text-wrap:balance}
+nav{display:flex;align-items:center;justify-content:center;gap:26px;flex-wrap:wrap;font-size:15px}
+a{color:inherit;text-underline-offset:4px;text-decoration-thickness:1px}
+a:hover{color:var(--rouge)}
+nav a:first-child{display:flex;align-items:center;gap:14px;padding:14px 24px;color:var(--papier);background:var(--encre);text-decoration:none;border-radius:4px;transition:background .2s}
+nav a:first-child:hover{background:var(--rouge)}
+a:focus-visible{outline:2px solid var(--rouge);outline-offset:4px}
+address{font-size:13px;font-style:normal;line-height:1.9;display:grid}
+address a{text-decoration-color:color-mix(in srgb,currentColor 40%,transparent)}
+@media(max-width:900px),(max-aspect-ratio:1/1){
+  body{--espace:clamp(14px,2.2svh,24px)}
+  main{grid-template-columns:100%;grid-template-rows:clamp(206px,min(75vw,32svh),450px) 1fr}
+  .paysage img{object-position:50% 34%}
+  article{padding:42px 6.5% 34px}
+  article:before{inset:10px} article:after{inset:13px}
+  .sceau{width:62px;left:50%;top:0}
+  .voeux{font-size:clamp(46px,13vw,70px)}
+  h1{font-size:clamp(30px,9.5vw,54px)}
+  h2{font-size:clamp(38px,10.6vw,52px)}
+  .ville{font-size:11px;margin:5px auto 9px}
+  nav{font-size:14px;gap:18px}
+  nav a:first-child{padding:13px 16px;gap:10px}
+  address{font-size:12px}
+}
+@media(max-width:365px){
+  nav{gap:12px;font-size:13px}nav a:first-child{padding:12px 10px}
+  address{font-size:11px}
+}
+@media(prefers-reduced-motion:reduce){.neige{animation:none}}

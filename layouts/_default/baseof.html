@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="referrer" content="no-referrer">
+  <title>Joyeux Noël !</title>
+  <link rel="icon" href="{{ "sceau.svg" | relURL }}">
+  {{ $css := resources.Get "carte.css" | minify | fingerprint }}
+  <link rel="stylesheet" href="{{ $css.RelPermalink }}">
+</head>
+<body class="{{ .Params.scene | default "accueil" }}">
+  {{ block "main" . }}{{ end }}
+</body>
+</html>
