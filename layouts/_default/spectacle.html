@@ -1,0 +1,29 @@
+{{ define "main" }}
+<main>
+  <div class="paysage">
+    <img src="{{ "rideau.webp" | relURL }}" alt="Un micro sous les projecteurs, entre les rideaux rouges du théâtre décoré pour Noël." fetchpriority="high">
+  </div>
+  <article>
+    <img class="sceau" src="{{ "sceau.svg" | relURL }}" alt="">
+    <header>
+      <p class="voeux">Joyeux Noël</p>
+      <p class="invitation">On va au théâtre&nbsp;?</p>
+    </header>
+    <section>
+      <h1>{{ .Params.artiste }} <span>dans</span> <strong>{{ .Title }}</strong></h1>
+      {{ .Content }}
+    </section>
+    <div>
+      <h2>{{ .Params.lieu }}</h2>
+      <p class="ville">Paris 4ᵉ · Humour · {{ .Params.duree }}</p>
+    </div>
+    <nav aria-label="Spectacle">
+      <a href="{{ .Params.dates }}">Voir les dates <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M3 3h10v10" stroke="currentColor" fill="none" stroke-width="1.5"/></svg></a>
+    </nav>
+    <address>
+      <a href="https://www.google.com/maps/search/?api=1&amp;query={{ .Params.lieu }}, {{ .Params.adresse }}">{{ .Params.adresse }}</a>
+      Métro Hôtel de Ville · Lignes 1 et 11
+    </address>
+  </article>
+</main>
+{{ end }}

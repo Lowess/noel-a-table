@@ -7,7 +7,10 @@ import tomllib
 root = Path("public")
 config = tomllib.loads(Path("hugo.toml").read_text())
 prefix = urlsplit(config["baseURL"]).path
-cards = {"braise": "www.lestisons.fr", "reflet": "www.restaurant-hyacinthe.fr"}
+restaurants = {"braise": "www.lestisons.fr", "reflet": "www.restaurant-hyacinthe.fr"}
+show = "etincelle"
+dates = "https://www.lepointvirgule.com/event-pro/melodie-fontaine-dans-nickel-nickel/"
+cards = {*restaurants, show}
 
 
 class Page(HTMLParser):
@@ -40,11 +43,16 @@ for slug in ["", *cards]:
         continue
     links = [urlsplit(link) for link in page.links]
     assert all(url.scheme in ("https", "tel") for url in links)
-    assert sum(url.hostname == cards[slug] for url in links) == 2
-    assert any(url.scheme == "tel" for url in links)
     source = path.read_text()
-    assert str(config["params"]["montant"]) + "&nbsp;€" in source and "id=duo" in source
-    assert all(other not in source for other in cards.keys() - {slug})
+    if slug == show:
+        assert dates in page.links and "Voir les dates" in source
+        assert "Nickel Nickel" in source and "Mélodie Fontaine" in source
+        assert "€" not in source and "id=duo" not in source
+    else:
+        assert sum(url.hostname == restaurants[slug] for url in links) == 2
+        assert any(url.scheme == "tel" for url in links)
+        assert str(config["params"]["montant"]) + "&nbsp;€" in source and "id=duo" in source
+    assert all(other not in source for other in cards - {slug})
     print(f"{slug} OK")
 for name in ["script", "serif", "sans"]:
     assert (root / "fonts" / (name + ".woff2")).read_bytes().startswith(b"wOF2")

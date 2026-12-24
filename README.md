@@ -1,6 +1,6 @@
 # Noël à table
 
-Deux cartes Hugo indépendantes. Les textes et coordonnées se modifient dans `content/` et le montant commun dans `hugo.toml`. Conserver les noms de fichiers, le compte et le dépôt pour que les QR imprimés restent valides.
+Trois cartes Hugo indépendantes, deux repas et une invitation au théâtre. Les textes et coordonnées se modifient dans `content/` et le montant des repas dans `hugo.toml`. Conserver les noms de fichiers, le compte et le dépôt pour que les QR imprimés restent valides.
 
 ## Développement
 
@@ -17,7 +17,7 @@ Chaque pull request est vérifiée. Après validation de chaque mise à jour de 
 
 ## Personnalisation
 
-Ajouter au chemin de la carte un fragment formé de deux prénoms encodés séparément avec `encodeURIComponent` et séparés par un caractère `&`. Le navigateur affiche les prénoms localement. Sans fragment, le message reste générique. Garder les liens personnalisés, PDF et QR hors du dépôt.
+Pour les repas uniquement, ajouter au chemin de la carte un fragment formé de deux prénoms encodés séparément avec `encodeURIComponent` et séparés par un caractère `&`. Le navigateur affiche les prénoms localement. Sans fragment, le message reste générique. Garder les liens personnalisés, PDF et QR hors du dépôt.
 
 Les pages sont publiques. La directive noindex et l’absence de liste de cartes limitent leur découverte sans fournir de contrôle d’accès.
 

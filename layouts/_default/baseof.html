@@ -9,6 +9,10 @@
   <link rel="icon" href="{{ "sceau.svg" | relURL }}">
   {{ $css := resources.Get "carte.css" | minify | fingerprint }}
   <link rel="stylesheet" href="{{ $css.RelPermalink }}">
+  {{- if eq .Layout "spectacle" }}
+    {{ $show := resources.Get "spectacle.css" | minify | fingerprint }}
+    <link rel="stylesheet" href="{{ $show.RelPermalink }}">
+  {{- end }}
 </head>
 <body class="{{ .Params.scene | default "accueil" }}">
   {{ block "main" . }}{{ end }}

@@ -1,0 +1,15 @@
+.rideau{--papier:#fff7eb;--encre:#42192f;--rouge:#a21c37;--or:#aa7135}
+.invitation{margin-top:10px;font-size:clamp(16px,1.3vw,20px)}
+h1 span{display:block;color:var(--encre);font:500 15px/1.6 DM,sans-serif;letter-spacing:normal}
+strong{font-size:clamp(46px,4.7vw,80px);gap:.24em}
+strong:before,strong:after{width:1.28em}
+section p:last-child{margin:14px auto 0}
+h2{font-size:clamp(30px,2.7vw,46px)}
+.ville{margin-bottom:0}
+nav a:first-child{padding-inline:32px}
+@media(max-width:900px),(max-aspect-ratio:1/1){
+  .paysage img{object-position:50% 27%}
+  strong{font-size:clamp(32px,9.7vw,56px)}
+  h1{font-size:clamp(29px,8.4vw,47px)}
+  section p:last-child{margin-top:10px}
+}
